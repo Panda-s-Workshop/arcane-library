@@ -4,7 +4,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +41,7 @@ public class LearnedToast implements Toast {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, Font font, long fullyVisibleForMs) {
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, 0, 0, width(), height());
+        g.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, 0, 0, width(), height());
         g.text(font, title, 30, 7, ArcaneUi.tierColor(tier), false);
         g.text(font, Component.literal(ArcaneUi.fit(font, line.getString(), width() - 34)), 30, 18, 0xFFFFFFFF, false);
         g.fakeItem(icon, 8, 8);

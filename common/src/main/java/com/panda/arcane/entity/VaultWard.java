@@ -179,7 +179,7 @@ public class VaultWard extends Monster implements RangedAttackMob, LibraryDwelle
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(2, new RangedAttackGoal(this, 0.0, 30, 46, 18.0F) {
+        goalSelector.addGoal(2, new RangedAttackGoal(this, 0.0, () -> 30, () -> 46, 18.0F) {
             @Override
             public boolean canUse() {
                 return super.canUse();
@@ -362,12 +362,12 @@ public class VaultWard extends Monster implements RangedAttackMob, LibraryDwelle
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.AMETHYST_CLUSTER_HIT;
+        return SoundEvents.AMETHYST_CLUSTER.hitSound().orElseThrow().value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return variant() == Variant.KEYS ? SoundEvents.CHEST_LOCKED : SoundEvents.AMETHYST_CLUSTER_BREAK;
+        return variant() == Variant.KEYS ? SoundEvents.CHEST_LOCKED : SoundEvents.AMETHYST_CLUSTER.breakSound().orElseThrow().value();
     }
 
     @Override

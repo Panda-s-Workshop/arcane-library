@@ -73,7 +73,7 @@ public final class ArcaneNeoForge {
         game.addListener((MobSpawnEvent.SpawnPlacementCheck e) -> {
             if (!ArcaneEvents.spawnAllowed(e.getLevel(), e.getPos(), e.getSpawnType())) e.setResult(MobSpawnEvent.SpawnPlacementCheck.Result.FAIL);
         });
-        game.addListener((RegisterCommandsEvent e) -> ArcaneCommand.register(e.getDispatcher(), e.getBuildContext()));
+        game.addListener((RegisterCommandsEvent e) -> ArcaneCommand.register(e.getDispatcher()));
         game.addListener((EntityJoinLevelEvent e) -> {
             if (!e.loadedFromDisk()) ShelfFeedback.onSpawn(e.getEntity(), e.getLevel());
         });

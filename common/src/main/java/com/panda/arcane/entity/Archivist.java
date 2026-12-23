@@ -32,7 +32,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -571,7 +570,7 @@ public class Archivist extends Monster implements LibraryDweller {
 
     private void recallTell(ServerLevel level, @Nullable LivingEntity target, int t) {
         if (target == null) return;
-        if (t == moveWindup - 10) sound(SoundEvents.CHAIN_PLACE, 1.5F, 0.6F);
+        if (t == moveWindup - 10) sound(SoundEvents.CHAIN.placeSound().orElseThrow().value(), 1.5F, 0.6F);
         boolean holds = hasLineOfSight(target);
         Vec3 from = tomePoint();
         Vec3 to = target.position().add(0, target.getBbHeight() * 0.55, 0);
@@ -996,7 +995,7 @@ public class Archivist extends Monster implements LibraryDweller {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        phaseReached = Mth.clamp(input.getIntOr("Phase", 1), 1, 3);
+        phaseReached = Math.clamp(input.getIntOr("Phase", 1), 1, 3);
         entityData.set(DATA_PHASE, (byte) phaseReached);
         if (input.getIntOr("HomeY", Integer.MIN_VALUE) != Integer.MIN_VALUE) {
             home = new BlockPos(input.getIntOr("HomeX", 0), input.getIntOr("HomeY", 0), input.getIntOr("HomeZ", 0));

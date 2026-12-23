@@ -32,18 +32,18 @@ public final class ModItems {
             p -> new TomeItem(p, Mastery.MASTERED), p -> p.stacksTo(16).rarity(Rarity.RARE));
 
     public static final DeferredItem<Item> LUMEN_MOTH_SPAWN_EGG = ITEMS.registerItem("lumen_moth_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.LUMEN_MOTH.get()));
+            p -> p.spawns(ModEntities.LUMEN_MOTH.get()));
     public static final DeferredItem<Item> SILENT_LIBRARIAN_SPAWN_EGG = ITEMS.registerItem("silent_librarian_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.SILENT_LIBRARIAN.get()));
+            p -> p.spawns(ModEntities.SILENT_LIBRARIAN.get()));
     public static final DeferredItem<Item> INK_GOLEM_SPAWN_EGG = ITEMS.registerItem("ink_golem_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.INK_GOLEM.get()));
+            p -> p.spawns(ModEntities.INK_GOLEM.get()));
     public static final DeferredItem<Item> VAULT_WARD_SPAWN_EGG = ITEMS.registerItem("vault_ward_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.VAULT_WARD.get()));
+            p -> p.spawns(ModEntities.VAULT_WARD.get()));
     public static final DeferredItem<Item> ARCHIVIST_SPAWN_EGG = ITEMS.registerItem("archivist_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.ARCHIVIST.get()).rarity(Rarity.EPIC));
+            p -> p.spawns(ModEntities.ARCHIVIST.get()).rarity(Rarity.EPIC));
     // ---- Creatures A ----
     public static final DeferredItem<Item> INKLING_SPAWN_EGG = ITEMS.registerItem("inkling_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.INKLING.get()));
+            p -> p.spawns(ModEntities.INKLING.get()));
     // ---- end Creatures A ----
 
     // ---- Boss: the Archivist's reward ----
@@ -53,15 +53,15 @@ public final class ModItems {
 
     // ---- Creatures B spawn eggs ----------------------------------------------------------------------------------
     public static final DeferredItem<Item> PAGE_WRAITH_SPAWN_EGG = ITEMS.registerItem("page_wraith_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.PAGE_WRAITH.get()));
+            p -> p.spawns(ModEntities.PAGE_WRAITH.get()));
     public static final DeferredItem<Item> TOME_MIMIC_SPAWN_EGG = ITEMS.registerItem("tome_mimic_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.TOME_MIMIC.get()));
+            p -> p.spawns(ModEntities.TOME_MIMIC.get()));
     public static final DeferredItem<Item> BOOKWYRM_SPAWN_EGG = ITEMS.registerItem("bookwyrm_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.BOOKWYRM.get()));
+            p -> p.spawns(ModEntities.BOOKWYRM.get()));
     public static final DeferredItem<Item> QUILL_STALKER_SPAWN_EGG = ITEMS.registerItem("quill_stalker_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.QUILL_STALKER.get()));
+            p -> p.spawns(ModEntities.QUILL_STALKER.get()));
     public static final DeferredItem<Item> BOOKEND_GARGOYLE_SPAWN_EGG = ITEMS.registerItem("bookend_gargoyle_spawn_egg", Item::new,
-            p -> p.spawnEgg(ModEntities.BOOKEND_GARGOYLE.get()));
+            p -> p.spawns(ModEntities.BOOKEND_GARGOYLE.get()));
     // ---- end Creatures B -----------------------------------------------------------------------------------------
 
     private ModItems() {}

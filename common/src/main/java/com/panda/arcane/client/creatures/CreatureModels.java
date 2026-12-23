@@ -34,8 +34,8 @@ public final class CreatureModels {
             body.y += Mth.sin(t * 0.22F) * 1.3F - beat * 0.35F;
             body.xRot += 0.18F * speed + Mth.sin(t * 0.22F + 1.0F) * 0.06F;
             abdomen.xRot += Mth.sin(t * 0.22F + 0.6F) * 0.14F;
-            head.yRot = Mth.clamp(s.yRot * DEG, -0.7F, 0.7F);
-            head.xRot += Mth.clamp(s.xRot * DEG, -0.5F, 0.5F) * 0.5F;
+            head.yRot = Math.clamp(s.yRot * DEG, -0.7F, 0.7F);
+            head.xRot += Math.clamp(s.xRot * DEG, -0.5F, 0.5F) * 0.5F;
             antR.xRot += Mth.sin(t * 0.31F) * 0.12F;
             antL.xRot += Mth.sin(t * 0.29F + 1.3F) * 0.12F;
             antR.zRot -= Mth.sin(t * 0.47F) * 0.06F;
@@ -73,8 +73,8 @@ public final class CreatureModels {
             skirt.xRot += 0.1F * speed;
             torso.yRot += sway * 0.06F * speed;
             torso.xRot += Mth.sin(t * 0.09F + 1.0F) * 0.03F + 0.06F * speed;
-            head.yRot = Mth.clamp(s.yRot * DEG, -1.0F, 1.0F);
-            head.xRot += Mth.clamp(s.xRot * DEG, -0.6F, 0.6F) * 0.6F;
+            head.yRot = Math.clamp(s.yRot * DEG, -1.0F, 1.0F);
+            head.xRot += Math.clamp(s.xRot * DEG, -0.6F, 0.6F) * 0.6F;
             hoodTip.xRot += Mth.sin(t * 0.07F) * 0.06F - 0.12F * speed;
             hoodPoint.xRot += Mth.sin(t * 0.07F + 0.8F) * 0.1F - 0.15F * speed;
             armR.xRot += Mth.sin(t * 0.09F) * 0.04F;
@@ -145,8 +145,8 @@ public final class CreatureModels {
             fistL.xRot -= 0.25F * Math.max(0.0F, -swing);
             quill.zRot += Mth.sin(t * 0.08F) * 0.07F + swing * 0.12F;
             quill.xRot += Mth.cos(t * 0.06F) * 0.05F;
-            head.yRot = Mth.clamp(s.yRot * DEG, -0.8F, 0.8F) * 0.8F;
-            head.xRot += Mth.clamp(s.xRot * DEG, -0.5F, 0.5F) * 0.5F;
+            head.yRot = Math.clamp(s.yRot * DEG, -0.8F, 0.8F) * 0.8F;
+            head.xRot += Math.clamp(s.xRot * DEG, -0.5F, 0.5F) * 0.5F;
 
             float a = smooth(s.action);
             if (a > 0) { // the Iron-bound wind-up: rear back, both fists overhead
@@ -194,7 +194,7 @@ public final class CreatureModels {
             orbit.y += bob * 0.85F;
             chain.y += bob * 0.85F;
             helm.yRot = s.yRot * DEG;
-            helm.xRot = Mth.clamp(s.xRot * DEG, -0.5F, 0.5F) * 0.5F;
+            helm.xRot = Math.clamp(s.xRot * DEG, -0.5F, 0.5F) * 0.5F;
             core.yRot += t * 0.07F;
             float spin = switch (s.variantName) {
                 case "bulwark" -> 0.022F;
@@ -252,7 +252,7 @@ public final class CreatureModels {
             tip.zRot += Mth.sin(t * 0.11F) * 0.08F;
             armR.zRot += Mth.sin(t * 0.25F) * 0.15F + hop * 0.9F + a * 0.8F;
             armL.zRot -= Mth.sin(t * 0.25F + 0.4F) * 0.15F + hop * 0.9F + a * 0.8F;
-            float look = Mth.clamp(s.yRot * DEG, -0.5F, 0.5F);
+            float look = Math.clamp(s.yRot * DEG, -0.5F, 0.5F);
             eyeR.x += look * 0.6F;
             eyeL.x += look * 0.6F;
             float blink = (t % 70.0F) < 3.0F ? 0.15F : 1.0F;

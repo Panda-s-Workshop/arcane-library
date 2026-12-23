@@ -65,14 +65,14 @@ public class ArcaneLecternMenu extends AbstractContainerMenu {
         super(ModMenus.LECTERN.get(), containerId);
         this.access = access;
         this.inventory = inventory;
-        addSlot(new Slot(inputs, SLOT_ITEM, 17, 24) {
+        addSlot(new Slot(inputs, SLOT_ITEM, 17, 24, Slot.Section.INPUT) {
             @Override public int getMaxStackSize() { return 1; }
             @Override public boolean mayPlace(ItemStack stack) { return LecternOptions.acceptsItem(stack); }
         });
-        addSlot(new Slot(inputs, SLOT_DUST, 17, 54) {
+        addSlot(new Slot(inputs, SLOT_DUST, 17, 54, Slot.Section.SECOND_INPUT) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.is(ModItems.LUMEN_DUST.get()); }
         });
-        addSlot(new Slot(inputs, SLOT_QUILL, 17, 84) {
+        addSlot(new Slot(inputs, SLOT_QUILL, 17, 84, Slot.Section.SECOND_INPUT) {
             @Override public int getMaxStackSize() { return 1; }
             @Override public boolean mayPlace(ItemStack stack) { return stack.is(ModItems.QUILL_OF_INSIGHT.get()); }
         });

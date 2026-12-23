@@ -58,7 +58,7 @@ public final class ArcaneFabric implements ModInitializer {
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> ArcaneEvents.onUseBlock(player, level, hand, hit.getBlockPos()));
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(ArcaneEvents::onPlayerTick));
-        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> ArcaneCommand.register(dispatcher, context));
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> ArcaneCommand.register(dispatcher));
     }
 
     @SuppressWarnings("unchecked")

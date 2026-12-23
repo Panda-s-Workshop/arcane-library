@@ -128,7 +128,7 @@ public class PageWraith extends VariantMonster {
     }
 
     public Phase phase() {
-        return Phase.values()[Mth.clamp(entityData.get(DATA_PHASE), 0, Phase.values().length - 1)];
+        return Phase.values()[Math.clamp(entityData.get(DATA_PHASE), 0, Phase.values().length - 1)];
     }
 
     private void setPhase(Phase phase) {

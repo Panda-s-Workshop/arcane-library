@@ -32,6 +32,8 @@ import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -52,6 +54,7 @@ public final class MobsBGameTests {
         FUNCTIONS.register("mobs_b_loot_and_lang", () -> MobsBGameTests::lootAndLang);
         FUNCTIONS.register("mobs_b_obsidian_ignores_arrows", () -> MobsBGameTests::obsidianIgnoresArrows);
         FUNCTIONS.register("mobs_b_statue_halves_damage", () -> MobsBGameTests::statueHalvesDamage);
+        FUNCTIONS.register("mobs_b_stalker_ignores_poison", () -> MobsBGameTests::stalkerIgnoresPoison);
         FUNCTIONS.register("mobs_b_granite_hunts_unprovoked", () -> h -> gargoyleHunts(h, BookendGargoyle.GRANITE));
         FUNCTIONS.register("mobs_b_marble_hunts_unprovoked", () -> h -> gargoyleHunts(h, BookendGargoyle.MARBLE));
         FUNCTIONS.register("mobs_b_obsidian_hunts_unprovoked", () -> h -> gargoyleHunts(h, BookendGargoyle.OBSIDIAN));
@@ -83,6 +86,14 @@ public final class MobsBGameTests {
         VariantMonster m = type.create(helper.getLevel(), EntitySpawnReason.COMMAND);
         if (m == null) throw helper.assertionException("could not create " + type);
         return m;
+    }
+
+    /** The Inkfang can't be poisoned by its own ink; other effects still take. */
+    private static void stalkerIgnoresPoison(GameTestHelper helper) {
+        VariantMonster stalker = make(helper, ModEntities.QUILL_STALKER.get());
+        helper.assertFalse(stalker.addEffect(new MobEffectInstance(MobEffects.POISON, 100)), "a Quill Stalker was poisoned");
+        helper.assertTrue(stalker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100)), "a Quill Stalker ignored Slowness");
+        helper.succeed();
     }
 
     /** Every type has 3+ variants, and setting a variant changes its stats. */

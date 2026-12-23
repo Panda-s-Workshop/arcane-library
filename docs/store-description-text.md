@@ -8,9 +8,9 @@ Vanilla enchanting is a slot machine. In **Arcane Library**, **knowledge picks t
 
 Arcane Library runs on **NeoForge** and **Fabric** and plays the same on both. Download the jar for your loader.
 
-- **Minecraft 26.3** and **Java 25**
-- **NeoForge:** NeoForge 26.3.0.89 or newer and `arcane-<version>-neoforge.jar`. No other mods needed.
-- **Fabric:** Fabric Loader 0.19.5 or newer, **Fabric API 0.161.0+26.3 or newer (required)** and `arcane-<version>-fabric.jar`.
+- **Minecraft 26.4.1** and **Java 25**
+- **NeoForge:** NeoForge 26.4.1.5-beta or newer and `arcane-<version>-neoforge.jar`. No other mods needed.
+- **Fabric:** Fabric Loader 0.20.1 or newer, **Fabric API 0.170.1+26.4.1 or newer (required)** and `arcane-<version>-fabric.jar`.
 - Install it on the client, and on the server too when you play on one.
 
 Arcane Library is developed **with the help of AI**.

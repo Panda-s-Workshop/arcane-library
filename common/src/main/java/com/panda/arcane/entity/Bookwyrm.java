@@ -117,7 +117,7 @@ public class Bookwyrm extends VariantMonster {
     }
 
     public Phase phase() {
-        return Phase.values()[Mth.clamp(entityData.get(DATA_PHASE), 0, Phase.values().length - 1)];
+        return Phase.values()[Math.clamp(entityData.get(DATA_PHASE), 0, Phase.values().length - 1)];
     }
 
     private void setPhase(Phase p) {
@@ -176,7 +176,7 @@ public class Bookwyrm extends VariantMonster {
         } else {
             yawHistory[historyHead] = yBodyRot; // turning on the spot bends the neck first...
             for (int i = 0; i < yawHistory.length; i++) { // ...then the resting body slowly straightens behind it
-                yawHistory[i] += Mth.clamp(Mth.wrapDegrees(yBodyRot - yawHistory[i]), -3.0F, 3.0F);
+                yawHistory[i] += Math.clamp(Mth.wrapDegrees(yBodyRot - yawHistory[i]), -3.0F, 3.0F);
             }
         }
         jawO = jaw;
@@ -193,7 +193,7 @@ public class Bookwyrm extends VariantMonster {
         int spacing = 3;
         float front = yawHistory[Math.floorMod(historyHead - i * spacing, yawHistory.length)];
         float back = yawHistory[Math.floorMod(historyHead - (i + 1) * spacing, yawHistory.length)];
-        return Mth.clamp(Mth.wrapDegrees(back - front), -40.0F, 40.0F);
+        return Math.clamp(Mth.wrapDegrees(back - front), -40.0F, 40.0F);
     }
 
     // ---- mechanics -----------------------------------------------------------------------------------------------

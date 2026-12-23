@@ -4,7 +4,7 @@
 
 **Website: https://pandaismyname1.github.io/arcane-library/** (description, showcase, bestiary, recipes, guides)
 
-A Minecraft 26.3 mod for NeoForge (26.3.0.89) and Fabric (Fabric API 0.161.0), Java 25.
+A Minecraft 26.4.1 mod for NeoForge (26.4.1.5-beta) and Fabric (Fabric API 0.170.1), Java 25.
 
 Vanilla enchanting is a slot machine. Here **knowledge picks the enchantment, a roll picks its power, and effort
 improves the roll.** You earn the *what* by exploring the Arcane Library, an endless dimension of living stacks, and

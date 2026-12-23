@@ -390,7 +390,7 @@ public class BookendGargoyle extends VariantMonster {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(net.minecraft.sounds.SoundEvents.DEEPSLATE_STEP, 0.6F, variant() == OBSIDIAN ? 0.6F : 0.9F);
+        playSound(net.minecraft.sounds.SoundEvents.DEEPSLATE.stepSound().orElseThrow().value(), 0.6F, variant() == OBSIDIAN ? 0.6F : 0.9F);
     }
 
     @Override

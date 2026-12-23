@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,23 +23,22 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.storage.loot.LootTable;
-import org.jspecify.annotations.Nullable;
 
 /** Generates the Arcane Library from {@link LibraryLayout}: a pure, seed-deterministic function of position. */
 public class LibraryChunkGenerator extends ChunkGenerator {
@@ -95,13 +95,11 @@ public class LibraryChunkGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState,
-                                                       StructureManager structureManager, BiomeManager biomeManager,
-                                                       @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
+                                                       StructureManager structureManager, WorldGenRegion carverBiomeRegion,
+                                                       Set<Holder<Biome>> possibleBiomes) {
         LibraryLayout l = layout(randomState.seed());
         Map<Mat, BlockState> table = states();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        Heightmap oceanFloor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
-        Heightmap worldSurface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         int minY = chunk.getMinY(), maxY = Math.min(chunk.getMaxY(), LibraryLayout.ROOF);
         for (int lx = 0; lx < 16; lx++) {
@@ -111,8 +109,6 @@ public class LibraryChunkGenerator extends ChunkGenerator {
                     if (mat == Mat.AIR) continue;
                     BlockState state = table.get(mat);
                     chunk.setBlockState(pos.set(lx, y, lz), state);
-                    oceanFloor.update(lx, y, lz, state);
-                    worldSurface.update(lx, y, lz, state);
                 }
             }
         }
@@ -179,8 +175,9 @@ public class LibraryChunkGenerator extends ChunkGenerator {
         return 0;
     }
 
+    /** The room floor, whatever stands on it: the column itself would answer with the roof. */
     @Override
-    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
+    public int getFirstFreeHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
         return LibraryLayout.FLOOR + 1;
     }
 
@@ -190,12 +187,17 @@ public class LibraryChunkGenerator extends ChunkGenerator {
         Map<Mat, BlockState> table = states();
         int min = heightAccessor.getMinY();
         int height = Math.min(heightAccessor.getHeight(), LibraryLayout.ROOF + 1 - min);
-        BlockState[] column = new BlockState[height];
-        for (int i = 0; i < height; i++) column[i] = table.get(l.blockAt(x, min + i, z));
-        return new NoiseColumn(min, column);
+        NoiseColumn column = new NoiseColumn(min, height);
+        for (int i = 0; i < height; i++) {
+            BlockState state = table.get(l.blockAt(x, min + i, z));
+            if (state.isAir()) continue;
+            if (state.getBlock() instanceof LiquidBlock) column.setFluid(min + i, state);
+            else column.setSolid(min + i);
+        }
+        return column;
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
+    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
     }
 }

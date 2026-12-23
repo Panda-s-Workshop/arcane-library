@@ -66,7 +66,7 @@ public final class BookwyrmRenderer extends MobsBClient.VariantRenderer<Bookwyrm
                 segs[i].y += Math.max(0.0F, Mth.sin(pos * 0.8F - i * 1.1F + 1.2F)) * -0.6F * speed;
             }
             segs[0].yRot = Mth.sin(pos * 0.8F) * 0.12F * speed;
-            head.yRot = Mth.clamp(s.yRot, -50.0F, 50.0F) * Mth.DEG_TO_RAD - segs[0].yRot;
+            head.yRot = Math.clamp(s.yRot, -50.0F, 50.0F) * Mth.DEG_TO_RAD - segs[0].yRot;
             head.xRot = s.xRot * Mth.DEG_TO_RAD * 0.5F + Mth.sin(t * 0.1F) * 0.03F;
             switch (s.phase) {
                 case DIVE -> head.xRot += 0.9F;

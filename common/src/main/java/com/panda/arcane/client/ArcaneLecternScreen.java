@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -152,8 +153,10 @@ public class ArcaneLecternScreen extends AbstractContainerScreen<ArcaneLecternMe
     // ---- drawing -----------------------------------------------------------------------------------------------
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractBackground(g, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         int x = leftPos, y = topPos;
         ArcaneUi.background(g, ArcaneUi.LECTERN_BG, x, y, W, H, 512, 256);
         drawGhosts(g);
@@ -356,14 +359,16 @@ public class ArcaneLecternScreen extends AbstractContainerScreen<ArcaneLecternMe
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         g.text(font, title, titleLabelX, titleLabelY, ArcaneUi.LABEL, false);
         g.text(font, Component.translatable("screen.arcane.lectern.inventory"), inventoryLabelX, inventoryLabelY, ArcaneUi.LABEL, false);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractRenderState(g, mx, my, partial);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         tooltips(g, mx, my);
     }
 
@@ -411,8 +416,9 @@ public class ArcaneLecternScreen extends AbstractContainerScreen<ArcaneLecternMe
                     : Component.translatable("screen.arcane.lectern.dust", menu.dustCount()), mx, my);
             return;
         }
-        if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < 3) {
-            String key = new String[] {"screen.arcane.lectern.slot.item", "screen.arcane.lectern.slot.dust", "screen.arcane.lectern.slot.quill"}[hoveredSlot.index];
+        SlotWidget hovered = getHoveredSlot();
+        if (hovered != null && !hovered.slot().hasItem() && hovered.slot().index < 3) {
+            String key = new String[] {"screen.arcane.lectern.slot.item", "screen.arcane.lectern.slot.dust", "screen.arcane.lectern.slot.quill"}[hovered.slot().index];
             g.setTooltipForNextFrame(font, Component.translatable(key), mx, my);
         }
     }

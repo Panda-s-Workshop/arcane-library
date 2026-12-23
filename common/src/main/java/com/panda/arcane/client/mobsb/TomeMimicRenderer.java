@@ -61,7 +61,7 @@ public final class TomeMimicRenderer extends MobsBClient.VariantRenderer<TomeMim
             super.setupAnim(s);
             float t = s.ageInTicks;
             float open = s.open;
-            float legOut = Mth.clamp(open * 1.8F, 0.0F, 1.0F);
+            float legOut = Math.clamp(open * 1.8F, 0.0F, 1.0F);
             float walk = s.walkAnimationSpeed * legOut, pos = s.walkAnimationPos;
 
             // legs unfold from under the cover and the book rises onto them

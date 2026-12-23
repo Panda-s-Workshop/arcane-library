@@ -116,16 +116,20 @@ public class CodexScreen extends Screen {
     // ---- drawing -----------------------------------------------------------------------------------------------
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractBackground(g, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         ArcaneUi.background(g, ArcaneUi.CODEX_BG, x0, y0, W, H, 512, 256);
         ArcaneUi.sprite(g, ArcaneUi.FIELD, x0 + L_X, y0 + SEARCH_Y, L_W, 14);
         ArcaneUi.sprite(g, ArcaneUi.SEARCH, x0 + L_X + 3, y0 + SEARCH_Y + 3, 8, 8);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractRenderState(g, mx, my, partial);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         drawLeft(g, mx, my);
         drawRight(g);
         drawFlip(g, partial);

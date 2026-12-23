@@ -301,11 +301,6 @@ public class QuillStalker extends VariantMonster {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return !effect.is(MobEffects.POISON) && super.canBeAffected(effect);
-    }
-
-    @Override
     protected SoundEvent getAmbientSound() {
         return MobsB.STALKER_AMBIENT.get();
     }

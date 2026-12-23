@@ -19,6 +19,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -72,6 +73,10 @@ public final class RandomTomeFunction extends LootItemConditionalFunction {
         stack.set(ModComponents.TOME_ENCHANTMENT.get(), pick.key().identifier());
         return stack;
     }
+
+    /** Reads only the level and the random, which every loot context has. */
+    @Override
+    protected void validateCustom(ValidationContext context) {}
 
     /** Every enchantment a tome of this category may teach. Public for tests and the Codex. */
     public static List<Holder.Reference<Enchantment>> candidates(HolderLookup.RegistryLookup<Enchantment> lookup, Category category) {

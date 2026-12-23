@@ -1,13 +1,14 @@
 package com.panda.arcane.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.panda.arcane.knowledge.Knowledge;
 import com.panda.arcane.knowledge.KnowledgeManager;
 import com.panda.arcane.logic.Mastery;
 import java.util.Collection;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -24,24 +25,24 @@ import net.minecraft.world.item.enchantment.Enchantment;
 public final class ArcaneCommand {
     private ArcaneCommand() {}
 
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, net.minecraft.commands.CommandBuildContext context) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("arcane")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("knowledge")
                         .then(Commands.literal("learn")
                                 .then(Commands.argument("targets", EntityArgument.players())
-                                        .then(Commands.argument("enchantment", ResourceArgument.resource(context, Registries.ENCHANTMENT))
+                                        .then(Commands.argument("enchantment", ResourceArgument.resource(Registries.ENCHANTMENT))
                                                 .executes(c -> learn(c, 3))
-                                                .then(Commands.argument("tier", IntegerArgumentType.integer(1, Mastery.MAX_TIER))
-                                                        .executes(c -> learn(c, IntegerArgumentType.getInteger(c, "tier")))))))
+                                                .then(Commands.argument("tier", IntegerArgument.integer(1, Mastery.MAX_TIER))
+                                                        .executes(c -> learn(c, IntegerArgument.getInteger(c, "tier")))))))
                         .then(Commands.literal("forget")
                                 .then(Commands.argument("targets", EntityArgument.players())
-                                        .then(Commands.argument("enchantment", ResourceArgument.resource(context, Registries.ENCHANTMENT))
+                                        .then(Commands.argument("enchantment", ResourceArgument.resource(Registries.ENCHANTMENT))
                                                 .executes(ArcaneCommand::forget))))
                         .then(Commands.literal("learnall")
                                 .then(Commands.argument("targets", EntityArgument.players()).executes(c -> learnAll(c, 3))
-                                        .then(Commands.argument("tier", IntegerArgumentType.integer(1, Mastery.MAX_TIER))
-                                                .executes(c -> learnAll(c, IntegerArgumentType.getInteger(c, "tier"))))))
+                                        .then(Commands.argument("tier", IntegerArgument.integer(1, Mastery.MAX_TIER))
+                                                .executes(c -> learnAll(c, IntegerArgument.getInteger(c, "tier"))))))
                         .then(Commands.literal("reset")
                                 .then(Commands.argument("targets", EntityArgument.players()).executes(ArcaneCommand::reset)))
                         .then(Commands.literal("list")
@@ -70,7 +71,7 @@ public final class ArcaneCommand {
 
     private static int learnAll(CommandContext<CommandSourceStack> c, int tier) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(c, "targets");
-        var enchantments = c.getSource().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var enchantments = c.getSource().holderLookups().lookupOrThrow(Registries.ENCHANTMENT);
         for (ServerPlayer p : players) {
             enchantments.listElements().forEach(ref -> KnowledgeManager.learn(p, ref.key().identifier(), Mastery.ofTier(tier)));
         }

@@ -8,7 +8,6 @@ import com.panda.arcane.logic.Mastery;
 import com.panda.arcane.registry.ModItems;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
@@ -75,13 +74,13 @@ public final class ArcaneFeedback {
         announce(Minecraft.getInstance(), id, before, tier);
     }
 
-    public static void studyBar(GuiGraphicsExtractor g, DeltaTracker delta) {
+    public static void studyBar(GuiGraphicsExtractor g) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.gui.hud.isHidden() || mc.gui.screen() != null || !p.isUsingItem()) return;
         ItemStack using = p.getUseItem();
         if (!(using.getItem() instanceof TomeItem tome) || TomeItem.enchantmentOf(using) == null) return;
-        float partial = delta.getGameTimeDeltaPartialTick(false);
+        float partial = g.deltaTracker().getGameTimeDeltaPartialTick(false);
         int total = using.getUseDuration(p);
         float progress = Math.max(0F, Math.min(1F, (total - p.getUseItemRemainingTicks() + partial) / Math.max(1, total)));
         int w = 64, x = (g.guiWidth() - w) / 2, y = g.guiHeight() / 2 + 12;

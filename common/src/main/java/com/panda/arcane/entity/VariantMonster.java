@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -51,7 +50,7 @@ public abstract class VariantMonster extends Monster implements LibraryDweller {
     protected abstract void applyVariantStats(int variant);
 
     public final int variant() {
-        return Mth.clamp(entityData.get(DATA_VARIANT), 0, variantNames().length - 1);
+        return Math.clamp(entityData.get(DATA_VARIANT), 0, variantNames().length - 1);
     }
 
     public final String variantName() {
@@ -59,7 +58,7 @@ public abstract class VariantMonster extends Monster implements LibraryDweller {
     }
 
     public void setVariant(int variant) {
-        entityData.set(DATA_VARIANT, Mth.clamp(variant, 0, variantNames().length - 1));
+        entityData.set(DATA_VARIANT, Math.clamp(variant, 0, variantNames().length - 1));
         applyVariantStats(variant());
         refreshDimensions();
     }

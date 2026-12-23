@@ -20,7 +20,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import com.panda.arcane.client.ClientSinks;
 
@@ -57,7 +56,7 @@ public class CreatureRenderer<T extends Mob & CreatureVisuals> extends MobRender
     @Override
     public void extractRenderState(T entity, CreatureRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.variant = Mth.clamp(entity.variantIndex(), 0, names.length - 1);
+        state.variant = Math.clamp(entity.variantIndex(), 0, names.length - 1);
         state.variantName = names[state.variant];
         state.action = entity.actionProgress(partialTicks);
         state.attack = entity.attackProgress(partialTicks);
@@ -78,7 +77,7 @@ public class CreatureRenderer<T extends Mob & CreatureVisuals> extends MobRender
     protected float getWhiteOverlayProgress(CreatureRenderState state) {
         if (!flashOnAction || state.action <= 0) return 0.0F;
         // creeper-style flashes over a steady paling, so every frame of the tell reads as "about to pop"
-        float flash = (int) (state.action * 10.0F) % 2 == 0 ? 0.0F : Mth.clamp(state.action, 0.5F, 1.0F);
+        float flash = (int) (state.action * 10.0F) % 2 == 0 ? 0.0F : Math.clamp(state.action, 0.5F, 1.0F);
         return Math.max(flash, 0.35F * state.action);
     }
 

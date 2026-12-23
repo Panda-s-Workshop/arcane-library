@@ -62,8 +62,10 @@ public class DeconstructionScreen extends AbstractContainerScreen<Deconstruction
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractBackground(g, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         int x = leftPos, y = topPos;
         ArcaneUi.background(g, ArcaneUi.DECONSTRUCTION_BG, x, y, W, H, 256, 256);
         if (!menu.getSlot(0).hasItem()) {
@@ -109,14 +111,16 @@ public class DeconstructionScreen extends AbstractContainerScreen<Deconstruction
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         g.text(font, title, titleLabelX, titleLabelY, ArcaneUi.LABEL, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, ArcaneUi.LABEL, false);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
-        super.extractRenderState(g, mx, my, partial);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        int mx = g.mouseX(), my = g.mouseY();
+        float partial = g.partialTicks();
         if (!menu.getCarried().isEmpty()) return;
         if (in(mx, my, buttonBounds())) {
             List<Component> lines = new ArrayList<>();

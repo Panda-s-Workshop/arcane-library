@@ -5,8 +5,9 @@ import com.panda.arcane.logic.Mastery;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -119,15 +120,15 @@ public final class ArcaneUi {
 
     // ---- drawing ---------------------------------------------------------------------------------------------------
     public static void sprite(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h) {
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, w, h);
+        g.blitSprite(GuiPipeline.TEXTURED, id, x, y, w, h);
     }
 
     public static void sprite(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h, int argb) {
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, w, h, argb);
+        g.blitSprite(GuiPipeline.TEXTURED, id, x, y, w, h, argb);
     }
 
     public static void background(GuiGraphicsExtractor g, Identifier texture, int x, int y, int w, int h, int texW, int texH) {
-        g.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, w, h, texW, texH);
+        g.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, w, h, texW, texH);
     }
 
     /**
@@ -195,10 +196,14 @@ public final class ArcaneUi {
     }
 
     public static void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     public static void play(SoundEvent sound, float pitch, float volume) {
+        play(Holder.direct(sound), pitch, volume);
+    }
+
+    public static void play(Holder<SoundEvent> sound, float pitch, float volume) {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
     }
 

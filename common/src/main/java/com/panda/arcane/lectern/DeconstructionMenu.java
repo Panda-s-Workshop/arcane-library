@@ -48,7 +48,7 @@ public class DeconstructionMenu extends AbstractContainerMenu {
         super(ModMenus.DECONSTRUCTION.get(), containerId);
         this.access = access;
         this.inventory = inventory;
-        addSlot(new Slot(input, 0, 16, 38) { // UI: big slot left of the preview
+        addSlot(new Slot(input, 0, 16, 38, Slot.Section.INPUT) { // UI: big slot left of the preview
             @Override public int getMaxStackSize() { return 1; }
             @Override public boolean mayPlace(ItemStack stack) { return hasEnchantments(stack); }
         });

@@ -7,7 +7,7 @@ import com.panda.arcane.block.LibraryPortalBlock;
 import com.panda.arcane.block.SuspiciousBookshelfBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import com.panda.arcane.platform.registry.DeferredBlock;
 import com.panda.arcane.platform.registry.DeferredItem;
@@ -17,26 +17,26 @@ public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ArcaneMod.MODID);
 
     public static final DeferredBlock<ArcaneLecternBlock> ARCANE_LECTERN = BLOCKS.registerBlock("arcane_lectern",
-            ArcaneLecternBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 7));
+            ArcaneLecternBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.5F).sound(BlockSoundSets.WOOD).noOcclusion().lightLevel(s -> 7));
     public static final DeferredBlock<DeconstructionTableBlock> DECONSTRUCTION_TABLE = BLOCKS.registerBlock("deconstruction_table",
-            DeconstructionTableBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.WOOD).noOcclusion());
+            DeconstructionTableBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F).sound(BlockSoundSets.WOOD).noOcclusion());
     public static final DeferredBlock<Block> INSCRIBED_BRICKS = BLOCKS.registerSimpleBlock("inscribed_bricks",
-            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 6.0F).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops());
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 6.0F).sound(BlockSoundSets.DEEPSLATE_BRICKS).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> CHISELED_INSCRIBED_BRICKS = BLOCKS.registerSimpleBlock("chiseled_inscribed_bricks",
-            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 6.0F).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops());
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 6.0F).sound(BlockSoundSets.DEEPSLATE_BRICKS).requiresCorrectToolForDrops());
     public static final DeferredBlock<com.panda.arcane.block.LumenLanternBlock> LUMEN_LANTERN = BLOCKS.registerBlock("lumen_lantern",
             com.panda.arcane.block.LumenLanternBlock::new,
-            p -> p.mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15));
+            p -> p.mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.GLASS).lightLevel(s -> 15));
     public static final DeferredBlock<Block> KNOWLEDGE_SHELF = BLOCKS.registerSimpleBlock("knowledge_shelf",
-            p -> p.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD));
+            p -> p.mapColor(MapColor.WOOD).strength(1.5F).sound(BlockSoundSets.WOOD));
     /** The Library's ordinary shelves: a vanilla bookshelf whose model picks one of several book arrangements at random. */
     public static final DeferredBlock<Block> LIBRARY_BOOKSHELF = BLOCKS.registerSimpleBlock("library_bookshelf",
-            p -> p.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava());
+            p -> p.mapColor(MapColor.WOOD).strength(1.5F).sound(BlockSoundSets.WOOD).ignitedByLava());
 
     public static final DeferredBlock<SuspiciousBookshelfBlock> SUSPICIOUS_BOOKSHELF = BLOCKS.registerBlock("suspicious_bookshelf",
-            SuspiciousBookshelfBlock::new, p -> p.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.CHISELED_BOOKSHELF).noLootTable());
+            SuspiciousBookshelfBlock::new, p -> p.mapColor(MapColor.WOOD).strength(1.5F).sound(BlockSoundSets.CHISELED_BOOKSHELF).noLootTable());
     public static final DeferredBlock<LibraryPortalBlock> LIBRARY_PORTAL = BLOCKS.registerBlock("library_portal",
-            LibraryPortalBlock::new, p -> p.mapColor(MapColor.COLOR_PURPLE).noCollision().strength(-1.0F).sound(SoundType.GLASS)
+            LibraryPortalBlock::new, p -> p.mapColor(MapColor.COLOR_PURPLE).noCollision().strength(-1.0F).sound(BlockSoundSets.GLASS)
                     .lightLevel(s -> 11).noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
 
     public static final DeferredItem<BlockItem> ARCANE_LECTERN_ITEM = ModBlocks.item(ARCANE_LECTERN);
