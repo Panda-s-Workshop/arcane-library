@@ -4,7 +4,8 @@
 
 **Website: https://pandaismyname1.github.io/arcane-library/** (description, showcase, bestiary, recipes, guides)
 
-A Minecraft 26.4.1 mod for NeoForge (26.4.1.5-beta) and Fabric (Fabric API 0.170.1), Java 25.
+A Minecraft 26.4.1 mod for NeoForge (26.4.1.5-beta) and Fabric (Fabric API 0.170.1), Java 25. The version for Minecraft
+26.3 is 0.2.0-beta.2, on the `26.3` branch. What was and wasn't tested is in the [changelog](CHANGELOG.md).
 
 Vanilla enchanting is a slot machine. Here **knowledge picks the enchantment, a roll picks its power, and effort
 improves the roll.** You earn the *what* by exploring the Arcane Library, an endless dimension of living stacks, and
@@ -104,7 +105,8 @@ code, `neoforge` and `fabric` hold each loader's entry points, platform service 
 
 ## Releasing
 
-Push a tag such as `v0.2.0` (`-alpha`/`-beta`/`-rc` in the name marks a pre-release). The Release workflow builds,
+Add a section for the version to `CHANGELOG.md`; it becomes the release notes. Then push a tag such as
+`v0.2.0-beta.3+26.4.1` (`-alpha`/`-beta`/`-rc` in the name marks a pre-release). The Release workflow builds,
 runs the tests and GameTests, then publishes the NeoForge and Fabric jars to CurseForge and GitHub Releases. It needs the repository secret
 `PUBLISH_CURSEFORGE_TOKEN` and the repository variable `CURSEFORGE_PROJECT_ID`. Bugs go to the issue forms; questions,
 ideas and finds to Discussions.
