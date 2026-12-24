@@ -1,8 +1,8 @@
 # Arcane Library
 
-[![Build](https://github.com/Pandaismyname1/arcane-library/actions/workflows/build.yml/badge.svg)](https://github.com/Pandaismyname1/arcane-library/actions/workflows/build.yml)
+[![Build](https://github.com/Panda-s-Workshop/arcane-library/actions/workflows/build.yml/badge.svg)](https://github.com/Panda-s-Workshop/arcane-library/actions/workflows/build.yml)
 
-**Website: https://pandaismyname1.github.io/arcane-library/** (description, showcase, bestiary, recipes, guides)
+**Website: https://panda-s-workshop.github.io/arcane-library/** (description, showcase, bestiary, recipes, guides)
 
 A Minecraft 26.4.1 mod for NeoForge (26.4.1.5-beta) and Fabric (Fabric API 0.170.1), Java 25. The version for Minecraft
 26.3 is 0.2.0-beta.2, on the `26.3` branch. What was and wasn't tested is in the [changelog](CHANGELOG.md).

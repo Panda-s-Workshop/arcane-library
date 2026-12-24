@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="${mod_license}"
-issueTrackerURL="https://github.com/Pandaismyname1/arcane-library/issues"
+issueTrackerURL="https://github.com/Panda-s-Workshop/arcane-library/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 iconFile="logo.png"
 authors="${mod_authors}"
-displayURL="https://pandaismyname1.github.io/arcane-library/"
+displayURL="https://panda-s-workshop.github.io/arcane-library/"
 description='''${mod_description}'''
 
 [[mixins]]

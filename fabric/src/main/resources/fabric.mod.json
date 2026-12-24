@@ -8,9 +8,9 @@
     "${mod_authors}"
   ],
   "contact": {
-    "homepage": "https://pandaismyname1.github.io/arcane-library/",
-    "sources": "https://github.com/Pandaismyname1/arcane-library",
-    "issues": "https://github.com/Pandaismyname1/arcane-library/issues"
+    "homepage": "https://panda-s-workshop.github.io/arcane-library/",
+    "sources": "https://github.com/Panda-s-Workshop/arcane-library",
+    "issues": "https://github.com/Panda-s-Workshop/arcane-library/issues"
   },
   "license": "${mod_license}",
   "icon": "logo.png",

@@ -4,7 +4,7 @@ body:
       value: |
         Ask anything about playing Arcane Library: finding the tower, portals, tomes and mastery, the Lectern, the Archivist, servers and modpacks. When someone's answer solves it, mark it as the answer so the next person finds it.
 
-        Found a bug or a crash? [Open an issue](https://github.com/Pandaismyname1/arcane-library/issues/new/choose) instead.
+        Found a bug or a crash? [Open an issue](https://github.com/Panda-s-Workshop/arcane-library/issues/new/choose) instead.
 
   - type: textarea
     id: question
