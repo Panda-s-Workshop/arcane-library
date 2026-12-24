@@ -1,8 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.2.0-beta.4+26.4.1
+
+**For Minecraft 26.4.1**, on NeoForge and Fabric.
 
 - Fixed: the spawn eggs of all eleven creatures did nothing. They now spawn their creature by hand, and from a dispenser.
+
+Needs NeoForge 26.4.1.5-beta or newer, or Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1 or newer.
+
+**Still not tested:** opening a 26.3 world in 26.4.1 (back up your world first), long play sessions, servers with several
+players, how the sounds come out, and other mods alongside it.
 
 ## 0.2.0-beta.3+26.4.1
 
