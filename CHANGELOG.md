@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: the spawn eggs of all eleven creatures did nothing. They now spawn their creature by hand, and from a dispenser.
+
 ## 0.2.0-beta.3+26.4.1
 
 **For Minecraft 26.4.1**, on NeoForge and Fabric. The content is the same as in 0.2.0-beta.2, which stays the version for

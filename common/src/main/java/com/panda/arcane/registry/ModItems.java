@@ -5,8 +5,13 @@ import com.panda.arcane.item.BookOfPortalsItem;
 import com.panda.arcane.item.CodexItem;
 import com.panda.arcane.item.TomeItem;
 import com.panda.arcane.logic.Mastery;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SpawnEggItem;
 import com.panda.arcane.platform.registry.DeferredItem;
 import com.panda.arcane.platform.registry.DeferredRegister;
 
@@ -31,19 +36,13 @@ public final class ModItems {
     public static final DeferredItem<TomeItem> TOME_MASTERED = ITEMS.registerItem("tome_mastered",
             p -> new TomeItem(p, Mastery.MASTERED), p -> p.stacksTo(16).rarity(Rarity.RARE));
 
-    public static final DeferredItem<Item> LUMEN_MOTH_SPAWN_EGG = ITEMS.registerItem("lumen_moth_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.LUMEN_MOTH.get()));
-    public static final DeferredItem<Item> SILENT_LIBRARIAN_SPAWN_EGG = ITEMS.registerItem("silent_librarian_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.SILENT_LIBRARIAN.get()));
-    public static final DeferredItem<Item> INK_GOLEM_SPAWN_EGG = ITEMS.registerItem("ink_golem_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.INK_GOLEM.get()));
-    public static final DeferredItem<Item> VAULT_WARD_SPAWN_EGG = ITEMS.registerItem("vault_ward_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.VAULT_WARD.get()));
-    public static final DeferredItem<Item> ARCHIVIST_SPAWN_EGG = ITEMS.registerItem("archivist_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.ARCHIVIST.get()).rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> LUMEN_MOTH_SPAWN_EGG = spawnEgg("lumen_moth", ModEntities.LUMEN_MOTH);
+    public static final DeferredItem<Item> SILENT_LIBRARIAN_SPAWN_EGG = spawnEgg("silent_librarian", ModEntities.SILENT_LIBRARIAN);
+    public static final DeferredItem<Item> INK_GOLEM_SPAWN_EGG = spawnEgg("ink_golem", ModEntities.INK_GOLEM);
+    public static final DeferredItem<Item> VAULT_WARD_SPAWN_EGG = spawnEgg("vault_ward", ModEntities.VAULT_WARD);
+    public static final DeferredItem<Item> ARCHIVIST_SPAWN_EGG = spawnEgg("archivist", ModEntities.ARCHIVIST, p -> p.rarity(Rarity.EPIC));
     // ---- Creatures A ----
-    public static final DeferredItem<Item> INKLING_SPAWN_EGG = ITEMS.registerItem("inkling_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.INKLING.get()));
+    public static final DeferredItem<Item> INKLING_SPAWN_EGG = spawnEgg("inkling", ModEntities.INKLING);
     // ---- end Creatures A ----
 
     // ---- Boss: the Archivist's reward ----
@@ -52,19 +51,24 @@ public final class ModItems {
     // ---- end Boss ----
 
     // ---- Creatures B spawn eggs ----------------------------------------------------------------------------------
-    public static final DeferredItem<Item> PAGE_WRAITH_SPAWN_EGG = ITEMS.registerItem("page_wraith_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.PAGE_WRAITH.get()));
-    public static final DeferredItem<Item> TOME_MIMIC_SPAWN_EGG = ITEMS.registerItem("tome_mimic_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.TOME_MIMIC.get()));
-    public static final DeferredItem<Item> BOOKWYRM_SPAWN_EGG = ITEMS.registerItem("bookwyrm_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.BOOKWYRM.get()));
-    public static final DeferredItem<Item> QUILL_STALKER_SPAWN_EGG = ITEMS.registerItem("quill_stalker_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.QUILL_STALKER.get()));
-    public static final DeferredItem<Item> BOOKEND_GARGOYLE_SPAWN_EGG = ITEMS.registerItem("bookend_gargoyle_spawn_egg", Item::new,
-            p -> p.spawns(ModEntities.BOOKEND_GARGOYLE.get()));
+    public static final DeferredItem<Item> PAGE_WRAITH_SPAWN_EGG = spawnEgg("page_wraith", ModEntities.PAGE_WRAITH);
+    public static final DeferredItem<Item> TOME_MIMIC_SPAWN_EGG = spawnEgg("tome_mimic", ModEntities.TOME_MIMIC);
+    public static final DeferredItem<Item> BOOKWYRM_SPAWN_EGG = spawnEgg("bookwyrm", ModEntities.BOOKWYRM);
+    public static final DeferredItem<Item> QUILL_STALKER_SPAWN_EGG = spawnEgg("quill_stalker", ModEntities.QUILL_STALKER);
+    public static final DeferredItem<Item> BOOKEND_GARGOYLE_SPAWN_EGG = spawnEgg("bookend_gargoyle", ModEntities.BOOKEND_GARGOYLE);
     // ---- end Creatures B -----------------------------------------------------------------------------------------
 
     private ModItems() {}
+
+    /** A spawn egg as vanilla registers its own: used by hand, on a spawner or from a dispenser. */
+    private static DeferredItem<Item> spawnEgg(String creature, Supplier<? extends EntityType<?>> type) {
+        return spawnEgg(creature, type, p -> p);
+    }
+
+    private static DeferredItem<Item> spawnEgg(String creature, Supplier<? extends EntityType<?>> type, UnaryOperator<Item.Properties> extra) {
+        return ITEMS.registerItem(creature + "_spawn_egg", SpawnEggItem::new,
+                p -> extra.apply(p.spawns(type.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG)));
+    }
 
     public static DeferredItem<TomeItem> tome(Mastery mastery) {
         return switch (mastery) {

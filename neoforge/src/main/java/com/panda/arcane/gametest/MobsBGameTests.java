@@ -17,6 +17,7 @@ import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +25,7 @@ import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -34,10 +36,21 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -55,6 +68,8 @@ public final class MobsBGameTests {
         FUNCTIONS.register("mobs_b_obsidian_ignores_arrows", () -> MobsBGameTests::obsidianIgnoresArrows);
         FUNCTIONS.register("mobs_b_statue_halves_damage", () -> MobsBGameTests::statueHalvesDamage);
         FUNCTIONS.register("mobs_b_stalker_ignores_poison", () -> MobsBGameTests::stalkerIgnoresPoison);
+        FUNCTIONS.register("spawn_eggs_spawn", () -> MobsBGameTests::eggsSpawn);
+        FUNCTIONS.register("spawn_eggs_dispense", () -> MobsBGameTests::eggsDispense);
         FUNCTIONS.register("mobs_b_granite_hunts_unprovoked", () -> h -> gargoyleHunts(h, BookendGargoyle.GRANITE));
         FUNCTIONS.register("mobs_b_marble_hunts_unprovoked", () -> h -> gargoyleHunts(h, BookendGargoyle.MARBLE));
         FUNCTIONS.register("mobs_b_obsidian_hunts_unprovoked", () -> h -> gargoyleHunts(h, BookendGargoyle.OBSIDIAN));
@@ -208,6 +223,61 @@ public final class MobsBGameTests {
     }
 
     /** A perched statue notices a survival player in range, wakes and closes in without being hit first. */
+    /** Every spawn egg of the mod, with the creature its component names. */
+    private static List<ItemStack> spawnEggs(GameTestHelper helper) {
+        List<ItemStack> eggs = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
+            if (id.getNamespace().equals(ArcaneMod.MODID) && id.getPath().endsWith("_spawn_egg")) eggs.add(new ItemStack(item));
+        }
+        helper.assertTrue(eggs.size() == 11, "expected 11 spawn eggs, found " + eggs.size());
+        return eggs;
+    }
+
+    /** Using an egg on the ground spawns its creature and takes one egg. */
+    private static void eggsSpawn(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos floor = new BlockPos(5, 1, 5);
+        helper.setBlock(floor, Blocks.STONE);
+        BlockPos at = helper.absolutePos(floor);
+        List<String> broken = new ArrayList<>();
+        for (ItemStack egg : spawnEggs(helper)) {
+            EntityType<?> type = TypedEntityData.getType(egg);
+            String name = egg.getItem().toString();
+            player.setItemInHand(InteractionHand.MAIN_HAND, egg);
+            egg.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(at).add(0, 0.5, 0), Direction.UP, at, false)));
+            var spawned = helper.getEntities(type);
+            if (spawned.size() != 1 || !egg.isEmpty()) broken.add(name + " (spawned " + spawned.size() + ", eggs left " + egg.getCount() + ")");
+            spawned.forEach(Entity::discard);
+        }
+        helper.assertTrue(broken.isEmpty(), "spawn eggs that don't work: " + broken);
+        helper.succeed();
+    }
+
+    /** A dispenser spawns the creature instead of throwing the egg out. */
+    private static void eggsDispense(GameTestHelper helper) {
+        List<ItemStack> eggs = spawnEggs(helper);
+        List<EntityType<?>> types = new ArrayList<>();
+        for (int i = 0; i < eggs.size(); i++) {
+            types.add(TypedEntityData.getType(eggs.get(i)));
+            BlockPos pos = new BlockPos(1 + i % 4 * 3, 1, 1 + i / 4 * 4);
+            helper.setBlock(pos, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.UP));
+            helper.getBlockEntity(pos, DispenserBlockEntity.class).setItem(0, eggs.get(i));
+            helper.setBlock(pos.south(), Blocks.REDSTONE_BLOCK);
+        }
+        helper.runAtTickTime(10, () -> {
+            List<String> broken = new ArrayList<>();
+            for (EntityType<?> type : types) {
+                var spawned = helper.getEntities(type);
+                if (spawned.size() != 1) broken.add(EntityType.getKey(type) + " (spawned " + spawned.size() + ")");
+                spawned.forEach(Entity::discard);
+            }
+            helper.assertTrue(broken.isEmpty(), "spawn eggs a dispenser doesn't hatch: " + broken);
+            helper.succeed();
+        });
+    }
+
     private static void gargoyleHunts(GameTestHelper helper, int variant) {
         BookendGargoyle g = helper.spawn(ModEntities.BOOKEND_GARGOYLE.get(), new BlockPos(5, 1, 2));
         g.setVariantFresh(variant);
